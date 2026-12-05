@@ -21,7 +21,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = Path("registry/ui-surfaces.json")
 CANONICAL = "apps/control-panel/site"
-SCAN_ROOTS = ("apps", "prototypes", "local_stack", "docs/dashboards", "archive")
+SCAN_ROOTS = ("apps", "prototypes", "local_stack", "docs/dashboards", "archive", "lite")
 ROLES = {"CANONICAL_DISPLAY", "LOCAL_BACKEND", "PROTOTYPE", "REPORT_VIEW", "TOOL", "ARCHIVED"}
 SKIP_PARTS = {"dist", "node_modules", "__pycache__"}  # build output is not a surface
 
