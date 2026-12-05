@@ -1,0 +1,7 @@
+Status: DRAFT
+coverage_formula: indexed / accessible
+coverage_report: coverage-per-source.json
+sources:
+  - name: Google Drive
+    status: COMPLETE
+    coverage_percent: 95.07875691783738

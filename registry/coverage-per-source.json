@@ -1,0 +1,43 @@
+{
+  "formula": "indexed / accessible",
+  "coverage_unit": "percent",
+  "hash_formula": "hashed / hash_eligible",
+  "sources": {
+    "Google Drive": {
+      "status": "COMPLETE",
+      "discovered": 11745,
+      "accessible": 11745,
+      "indexed": 11167,
+      "skipped": 578,
+      "error": 0,
+      "coverage_percent": 95.07875691783738,
+      "hash_eligible": 11167,
+      "hashed": 11166,
+      "hash_skipped": 1,
+      "hash_coverage_percent": 99.99104504343154,
+      "atlas_gate": {
+        "basis": "hashed / hash_eligible",
+        "threshold_percent": 80.0,
+        "status": "PASS"
+      }
+    }
+  },
+  "total": {
+    "status": "COMPLETE",
+    "discovered": 11745,
+    "accessible": 11745,
+    "indexed": 11167,
+    "skipped": 578,
+    "error": 0,
+    "coverage_percent": 95.07875691783738,
+    "hash_eligible": 11167,
+    "hashed": 11166,
+    "hash_skipped": 1,
+    "hash_coverage_percent": 99.99104504343154,
+    "atlas_gate": {
+      "basis": "hashed / hash_eligible",
+      "threshold_percent": 80.0,
+      "status": "PASS"
+    }
+  }
+}

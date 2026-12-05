@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS · Control Panel (lokal)</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark">N</span><div>NEXUS CONTROL PANEL<small>lokal · live · single writer</small></div></div>
+  <div class="hdr-right">
+    <span id="overall" class="light grey">—</span>
+    <span id="conn" class="conn off">getrennt</span>
+    <button id="refresh" type="button" title="Jetzt neu sammeln">↻</button>
+  </div>
+</header>
+<nav id="tabs" aria-label="Ansichten">
+  <button type="button" data-view="overview" class="on">Übersicht</button>
+  <button type="button" data-view="orders">Work Orders</button>
+  <button type="button" data-view="github">GitHub</button>
+  <button type="button" data-view="sources">Quellen</button>
+  <button type="button" data-view="ledger">Ledger</button>
+</nav>
+<section id="login" class="card hidden">
+  <h2>Zugang</h2>
+  <p>Mit <code>Start-NexusLocal.cmd</code> öffnen oder Token aus <code>%LOCALAPPDATA%\NEXUS\local\token.txt</code> einfügen.</p>
+  <input id="tok" type="password" autocomplete="off" placeholder="Token"> <button id="tokbtn" type="button">Verbinden</button>
+</section>
+<p id="meta" class="meta" role="status">Lade …</p>
+<main id="view"></main>
+<footer>Statusprojektion, kein Nachweis. Grau = unbekannt/ungeprüft. Freigabe nur durch ID01.</footer>
+<script src="panel.js"></script>
+</body>
+</html>
