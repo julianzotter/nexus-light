@@ -11,6 +11,9 @@
 - `ec2_beam/bending.py`: negative Bewehrungsfläche ergab ein negatives MRd mit `ductile=True`.
   Neu: Eingabeprüfung, Ablehnung von x > d.
 
+- `lite/tests/test_lite.py`: offene SQLite-Verbindung im Test sperrte unter Windows die Journaldatei
+  (14 von 15 auf `windows-latest`). Verbindung wird jetzt geschlossen.
+
 ### Neu
 - `lite/`: NEXUS Lite rc.1 (ID13), 12 Dateien unverändert, als UI-12 (PROTOTYPE) deklariert.
 - `ec2_beam/`: EC2-Biegepilot aus AI-WORKBENCH @ `9b78583` über das Staging-Paket von ID03.

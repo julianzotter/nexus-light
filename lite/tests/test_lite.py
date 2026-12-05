@@ -1,4 +1,5 @@
 import concurrent.futures, datetime as dt, json, shutil, sqlite3, subprocess, sys, tempfile, threading, unittest, urllib.error, urllib.request, zipfile
+from contextlib import closing
 from pathlib import Path
 import nexus_lite as n
 import delivery as d
@@ -57,7 +58,7 @@ class Lite(unittest.TestCase):
     self.assertEqual({y["seq"] for y in r},set(range(1,13)))
  def test_journal_item_tamper_quarantined(self):
     self.seed();n.record(self.dir,"WO-01","ID06","REPORTED",self.art,self.h,"a")
-    with sqlite3.connect(self.dir/"journal.sqlite3") as c:c.execute("UPDATE events SET digest=?",(n.ZERO,))
+    with closing(sqlite3.connect(self.dir/"journal.sqlite3")) as c, c:c.execute("UPDATE events SET digest=?",(n.ZERO,))
     self.assertEqual(n.view(self.dir)["journal"]["health"],"BLOCKED")
  def test_delivery_green_no_ack(self):
     evidence=self.fixture_delivery();r=d.delivery(self.dir,*evidence)
