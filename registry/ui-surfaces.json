@@ -1,8 +1,8 @@
 {
   "name": "NEXUS_UI_SURFACE_REGISTRY",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "status": "ENTWURF",
-  "as_of": "2026-11-27",
+  "as_of": "2026-12-05",
   "rule": "1 Datenvertrag (schemas/control-data.schema.json) · 1 Generator (tools/build_control_data.py) · 1 Anzeige (CANONICAL_DISPLAY) · 1 lokales Backend (LOCAL_BACKEND). Jede weitere HTML-Oberfläche ist PROTOTYPE mit Konsolidierungsziel, REPORT_VIEW, TOOL oder ARCHIVED. Geprüft durch tools/check_ui_surfaces.py (CI).",
   "roles": {
     "CANONICAL_DISPLAY": "Einzige Status-Anzeige; Daten nur aus control-data.json (generiert)",
@@ -37,6 +37,9 @@
     {"id": "UI-10", "path": "docs/dashboards/google-ai-stack-serie", "role": "REPORT_VIEW", "owner": "ID01", "status": "ENTWURF",
      "title": "Google AI-Stack Serie (Doku-Dashboard)", "data": "statisch", "consolidation_target": null},
     {"id": "UI-11", "path": "archive/tools/nexus-tower", "role": "ARCHIVED", "owner": "ID06", "status": "SUPERSEDED",
-     "title": "nexus-tower (abgelöst durch MCP-Gateway :8766, PR #146)", "data": "keine", "consolidation_target": "UI-02"}
+     "title": "nexus-tower (abgelöst durch MCP-Gateway :8766, PR #146)", "data": "keine", "consolidation_target": "UI-02"},
+    {"id": "UI-12", "path": "lite", "role": "PROTOTYPE", "owner": "ID13", "status": "ENTWURF",
+     "title": "NEXUS Lite rc.1 Loopback-Panel (127.0.0.1:8799)", "data": "eigener Feed-Vertrag lite/contracts/feed.schema.json",
+     "consolidation_target": "UI-01 (ID01-Entscheid 05.12.2026: ein Panel aus den vorhandenen Varianten)"}
   ]
 }

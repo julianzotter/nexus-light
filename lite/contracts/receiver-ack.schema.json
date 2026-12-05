@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NEXUS Lite recipient ACK",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema","repo","run_id","run_attempt","artifact_id","artifact_sha256","receipt_sha256","consumer","ack_at"],
+  "properties": {
+    "schema": {"const": "nexus-lite/receiver-ack/1"},
+    "repo": {"type": "string","pattern": "^[A-Za-z0-9._-]{1,39}/[A-Za-z0-9._-]{1,100}$"},
+    "run_id": {"type":"integer","minimum":1},
+    "run_attempt": {"type":"integer","minimum":1},
+    "artifact_id": {"type":"integer","minimum":1},
+    "artifact_sha256": {"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "receipt_sha256": {"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "consumer": {"type":"string","pattern":"^[A-Za-z0-9._:-]{1,100}$"},
+    "ack_at": {"type":"string","format":"date-time"}
+  }
+}
