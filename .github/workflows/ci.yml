@@ -23,6 +23,22 @@ jobs:
       - name: P2 local reports and exit codes on PowerShell 7
         shell: pwsh
         run: .\tests\windows\test_verify_nexus_sync_p2.ps1
+  windows-light-kernel:
+    # Real Windows run of the Light kernel; separate from the inherited diagnostic job above.
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Dependencies from the hash-pinned lockfile
+        run: python -m pip install --require-hashes -r requirements.lock
+      - name: ACK finder, EC2 pilot and EC5 kernel
+        run: python -m pytest -q tests/test_work_ack_status.py tests/test_ec2_beam.py tests/test_ec5_core.py
+      - name: Lite rc.1 (loopback panel, feed contract, Ed25519 receipt)
+        working-directory: lite
+        run: python -m unittest discover -s tests -v
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -34,7 +50,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: python -m pip install jsonschema pytest
+      - name: Dependencies from the hash-pinned lockfile
+        run: python -m pip install --require-hashes -r requirements.lock
       - run: python -m pytest -q tests
       - name: Report naming gate (YY_MM_DD_HHMM_ID##_THEMA_###, files added in this PR)
         if: github.event_name == 'pull_request'
@@ -70,6 +87,12 @@ jobs:
         run: |
           pip install -r cplm-implementation/requirements.txt
           PYTHONPATH=cplm-implementation python -m unittest discover -s cplm-implementation/tests -v
+
+      - name: Lite rc.1 (loopback panel, feed contract, Ed25519 receipt)
+        working-directory: lite
+        run: python -m unittest discover -s tests -v
+      - name: Golden extraction scorer (data files of the bundle are not in the repository)
+        run: python -m pytest -q evaluation/golden_extraction
 
       - uses: actions/setup-node@v4
         with:
