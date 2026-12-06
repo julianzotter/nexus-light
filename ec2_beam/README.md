@@ -24,9 +24,10 @@ Befund ID03 (05.12.2026): `mrd_rect(As=-1000, …)` lieferte −253,4 kNm mit `d
 
 - As, b, d, η, λ, fck, fyk müssen endliche Zahlen > 0 sein, sonst `ValueError`.
 - x > d wird abgelehnt (in der Quelle ergab x > 2,5 d ebenfalls ein negatives MRd).
-- fck > 50 MPa mit den Standardbeiwerten λ = 0,8 / η = 1,0 wird abgelehnt (§3.1.7(3)).
 - `required_As`: MEd ≥ 0, d > 0, 0 < z0 ≤ 1.
 - x/d > 0,45 bleibt ein Ergebnis mit `ductile=False` (§5.5(4) / NAD-AT), wie in der Quelle.
+- Freigegebene Domäne: fck ≤ 50 MPa mit λ = 0,8 und η = 1,0; abweichende λ/η und fck > 50 MPa ergeben `ValueError`
+  (Befund F-PR2-02, ID03 06.12.2026: λ = 10 ergab MRd = −935,7 kNm). Prüfung von z ∈ (0, d].
 
 ## Offen
 

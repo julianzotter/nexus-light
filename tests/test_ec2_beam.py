@@ -66,11 +66,32 @@ def test_compression_zone_beyond_effective_depth_is_rejected() -> None:
         mrd_rect(As=20000.0, b=B, d=D, concrete=C40_50, steel=B550B)
 
 
-def test_default_stress_block_is_limited_to_c50() -> None:
+def test_concrete_above_c50_is_outside_the_pilot_domain() -> None:
     c60 = Concrete(fck=60.0, fcm=68.0, fctm=4.4, Ecm=39000.0, eps_cu3=2.9e-3)
+    for kw in ({}, {"eta": 0.95, "lam": 0.775}):  # auch die Normwerte nach §3.1.7(3) fuer C60
+        with pytest.raises(ValueError):
+            mrd_rect(As=1000.0, b=B, d=D, concrete=c60, steel=B550B, **kw)
+
+
+@pytest.mark.parametrize("kw", [{"lam": 10.0}, {"lam": 0.7}, {"eta": 0.5}, {"eta": 1.2}, {"lam": 0.8 + 1e-9}])
+def test_free_stress_block_factors_are_rejected(kw: dict) -> None:
+    """F-PR2-02 (ID03): lam=10, As=20000 ergab x=119,6 mm, z=-97,8 mm, MRd=-935,7 kNm, ductile=True."""
     with pytest.raises(ValueError):
-        mrd_rect(As=1000.0, b=B, d=D, concrete=c60, steel=B550B)
-    assert mrd_rect(As=1000.0, b=B, d=D, concrete=c60, steel=B550B, eta=0.95, lam=0.775).mrd > 0
+        mrd_rect(As=20000.0 if kw.get("lam") == 10.0 else 1000.0, b=B, d=D, concrete=C40_50, steel=B550B, **kw)
+
+
+def test_explicit_normative_factors_give_the_same_result() -> None:
+    r0 = mrd_rect(As=1000.0, b=B, d=D, concrete=C40_50, steel=B550B)
+    r1 = mrd_rect(As=1000.0, b=B, d=D, concrete=C40_50, steel=B550B, eta=1.0, lam=0.8)
+    assert r0 == r1
+
+
+@pytest.mark.parametrize("as_", [100.0, 1000.0, 4014.0, 6000.0, 6690.0])  # x = d bei As = 6690,9 mm2
+def test_lever_arm_and_moment_stay_in_range(as_: float) -> None:
+    """Invarianten: 0 < x <= d, 0,6 d <= z < d, MRd > 0, endlich."""
+    r = mrd_rect(As=as_, b=B, d=D, concrete=C40_50, steel=B550B)
+    assert 0 < r.x <= D and 0.6 * D <= r.z < D and r.mrd > 0 and math.isfinite(r.mrd)
+    assert r.ductile is (r.xi <= 0.45)
 
 
 def test_required_as_plausibility_and_domain() -> None:

@@ -6,6 +6,8 @@ Grundlage NAD-AT: OENORM B 1992-1-1:2018.
 Status: PILOT / NOT_FOR_CONSTRUCTION. Eingaben in N, mm, mm2; Ergebnis MRd in kNm.
 Aenderung gegenueber der Quelle (AI-WORKBENCH @ 9b78583, EC2_BEAM/ec2_beam/bending.py):
 Eingabepruefung. Die Quelle lieferte fuer As < 0 ein negatives MRd mit ductile=True.
+Freigegebene Domaene: fck <= 50 MPa, lambda = 0,8, eta = 1,0 (§3.1.7(3)); ausserhalb ValueError
+(Befund F-PR2-02, ID03 06.12.2026: lam=10 ergab MRd = -935,7 kNm).
 """
 from __future__ import annotations
 
@@ -15,6 +17,7 @@ from dataclasses import dataclass
 from .nad_at import ETA, LAMBDA, XI_LIM, Concrete, Steel, fcd, fyd
 
 FCK_MAX_RECT_BLOCK = 50.0  # [MPa] lambda = 0,8 und eta = 1,0 nur bis C50/60 (EN 1992-1-1:2015 §3.1.7(3))
+TOL = 1e-12               # Vergleich der Blockbeiwerte
 
 
 @dataclass
@@ -45,19 +48,25 @@ def mrd_rect(As: float, b: float, d: float, concrete: Concrete, steel: Steel,
       MRd = As*fyd*z / 1e6                [Nmm -> kNm]
     As [mm2], b [mm], d [mm].
 
-    ValueError bei Eingaben <= 0 oder nicht endlich, bei fck > 50 MPa mit den
-    Standardbeiwerten und bei x > d (Druckzone ausserhalb der Nutzhoehe).
-    xi > XI_LIM bleibt ein Ergebnis mit ductile=False (§5.5(4) / NAD-AT).
+    Freigegebene Domaene des Piloten: fck <= 50 MPa mit lambda = 0,8 und eta = 1,0
+    (§3.1.7(3)); XI_LIM = 0,45 gilt nur bis C50/60 (§5.5(4) / NAD-AT).
+    ValueError bei Eingaben <= 0 oder nicht endlich, bei fck > 50 MPa, bei
+    lambda/eta abweichend von 0,8/1,0, bei x > d und bei z <= 0 oder MRd <= 0.
+    xi > XI_LIM bleibt ein Ergebnis mit ductile=False.
     """
     _require_positive(As=As, b=b, d=d, eta=eta, lam=lam, fck=concrete.fck, fyk=steel.fyk)
-    if concrete.fck > FCK_MAX_RECT_BLOCK and (eta, lam) == (ETA, LAMBDA):
-        raise ValueError(f"fck = {concrete.fck} MPa > 50 MPa: lambda/eta nach §3.1.7(3) angeben")
+    if concrete.fck > FCK_MAX_RECT_BLOCK:
+        raise ValueError(f"fck = {concrete.fck} MPa > 50 MPa: ausserhalb der freigegebenen Domaene des Piloten")
+    if abs(lam - LAMBDA) > TOL or abs(eta - ETA) > TOL:
+        raise ValueError(f"lambda = {lam!r}, eta = {eta!r}: fuer fck <= 50 MPa gelten 0,8 und 1,0 (§3.1.7(3))")
     _fcd = fcd(concrete)
     _fyd = fyd(steel)
     x = As * _fyd / (eta * _fcd * b * lam)
     if x > d:
         raise ValueError(f"x = {x:.1f} mm > d = {d:.1f} mm: Querschnitt mit diesem Modell nicht nachweisbar")
     z = d - lam * x / 2.0
+    if not (0 < z <= d) or not math.isfinite(z):  # Absicherung; bei lambda = 0,8 und x <= d immer 0,6 d <= z < d
+        raise ValueError(f"z = {z!r} mm ausserhalb (0, d]")
     xi = x / d
     ductile = xi <= XI_LIM
     return BendingResult(x=x, z=z, mrd=As * _fyd * z / 1e6, xi=xi, ductile=ductile,
