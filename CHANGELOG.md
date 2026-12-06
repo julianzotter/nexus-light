@@ -1,5 +1,16 @@
 # Changelog
 
+## Unveröffentlicht – Härtung 02 (ID06, 07.12.2026)
+
+Gegenproben aus der Teilprüfung von ID03 (06.12.2026, `REQUEST_CHANGES`, F-PR2-01/02): vorher 4 von 5 rot, nachher 0 von 5.
+
+### Behoben
+- `tools/work_ack_status.py`: Quittung älter als der Auftrag, Teilstring-Bezug (`D10` für `D1`) und Bezug in
+  abgeschnittenem Text ergaben GREEN. Neu: Zeitfenster [Auftrag, Prüfzeitpunkt], Bezug als ganzes Token,
+  Bezug zählt nur bei vollständigem Text; sonst `ACK_CANDIDATE` bzw. `UNKNOWN_COVERAGE`.
+- `ec2_beam/bending.py`: freie λ/η (λ = 10 ergab MRd = −935,7 kNm, `ductile=True`). Neu: Domäne
+  fck ≤ 50 MPa mit λ = 0,8 und η = 1,0 nach §3.1.7(3), sonst `ValueError`; Prüfung z ∈ (0, d].
+
 ## Unveröffentlicht – Härtung 01 (ID06, 05.12.2026)
 
 ### Behoben
