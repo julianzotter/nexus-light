@@ -129,3 +129,31 @@ def test_cli_bad_input_returns_2(tmp_path: Path) -> None:
     bad = tmp_path / "bad.json"
     bad.write_text('{"complete": true, "items": "keine Liste"}', encoding="utf-8")
     assert was.main(["--listing", str(bad)]) == 2
+
+
+# Gegenproben F-PR2-01 (ID03, 06.12.2026): alle drei ergaben vorher GREEN.
+def test_ack_older_than_the_order_never_counts() -> None:
+    res = ev([ORDER, ack("A1", "ID06", "D1", t="2026-12-04T16:00:00Z")])
+    assert (res["overall"], res["orders"][0]["status"], res["orders"][0]["ack_id"]) == ("RED", "OVERDUE", None)
+
+
+def test_reference_must_be_a_whole_token() -> None:
+    res = ev([ORDER, ack("A1", "ID06", "D10")])
+    assert (res["overall"], res["orders"][0]["status"]) == ("YELLOW", "ACK_CANDIDATE")
+    assert was.refers_to("EMPFANG: D1.", "D1") and not was.refers_to("D10", "D1") and not was.refers_to("XD1", "D1")
+
+
+def test_reference_in_truncated_text_is_only_a_candidate() -> None:
+    res = ev([ORDER, ack("A1", "ID06", "D1", complete=False)])
+    assert (res["overall"], res["orders"][0]["status"]) == ("UNKNOWN_COVERAGE", "ACK_CANDIDATE")
+    assert res["coverage"]["unreadable_relevant"] == ["A1"]
+
+
+def test_ack_dated_after_the_check_time_never_counts() -> None:
+    res = ev([ORDER, ack("A1", "ID06", "D1", t="2026-12-05T19:00:00Z")])
+    assert (res["overall"], res["orders"][0]["status"]) == ("RED", "OVERDUE")
+
+
+def test_ack_at_order_time_and_at_check_time_counts() -> None:
+    for t in ("2026-12-05T16:00:00Z", "2026-12-05T18:00:00Z"):
+        assert ev([ORDER, ack("A1", "ID06", "D1", t=t)])["overall"] == "GREEN"

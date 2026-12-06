@@ -19,12 +19,16 @@ Algorithmus:
                 DISPATCH, HANDOFF, REVIEW-REQUEST) und im Text "ID##" als
                 Empfaenger nennt ("an: ID06", "to: ID06", "empfaenger: ID06").
   2. QUITTUNG = Datei mit ACK, RECEIPT, QUITTUNG oder RESULT im Titel, deren
-                Text die ID oder den Titel des Auftrags woertlich enthaelt und
-                deren Absender-Rolle (ID## nach dem Zeitstempel) ein Empfaenger ist.
+                Absender-Rolle (ID## nach dem Zeitstempel) ein Empfaenger ist und
+                deren Zeit zwischen Auftrag und Pruefzeitpunkt liegt (aeltere oder
+                zukuenftige Dateien zaehlen nicht). Bezug = ID oder Titel des
+                Auftrags als ganzes Token im vollstaendig gelesenen Text
+                ("D1" trifft nicht "D10").
   3. Status je Auftrag und Empfaenger:
-       ACKED          Quittung mit woertlichem Bezug gefunden
-       ACK_CANDIDATE  Quittungsdatei des Empfaengers nach dem Auftrag vorhanden,
-                      Bezug aber nicht woertlich belegt -> von Hand pruefen
+       ACKED          Quittung mit woertlichem Bezug in vollstaendigem Text
+       ACK_CANDIDATE  Quittungsdatei des Empfaengers im Zeitfenster vorhanden,
+                      Bezug aber nicht belegt oder Text unvollstaendig
+                      -> von Hand pruefen
        MISSING        keine Quittung, Auftrag juenger als --max-age-min
        OVERDUE        keine Quittung, Auftrag aelter als --max-age-min
   4. Abdeckung = PARTIAL, wenn das Listing nicht als vollstaendig erklaert ist
@@ -115,8 +119,20 @@ def _oldest(rows: list[dict]) -> dict | None:
     return min(rows, key=lambda i: parse_time(i["createdTime"])) if rows else None
 
 
-def find_ack(order: dict, recipient: str, items: list[dict]) -> tuple[dict | None, dict | None]:
-    """(Quittung mit woertlichem Bezug, Kandidat ohne belegten Bezug) des Empfaengers."""
+def refers_to(text: str, ref: str) -> bool:
+    """Woertlicher Bezug als ganzes Token: "D1" trifft "ACK D1." aber nicht "D10"."""
+    if not ref:
+        return False
+    return re.search(r"(?<![A-Za-z0-9_])" + re.escape(ref) + r"(?![A-Za-z0-9_])", text) is not None
+
+
+def find_ack(order: dict, recipient: str, items: list[dict], now: datetime) -> tuple[dict | None, dict | None]:
+    """(Quittung mit belegtem Bezug, Kandidat ohne belegten Bezug) des Empfaengers.
+
+    Nur Dateien im Zeitfenster [Auftrag, now] zaehlen; eine aeltere Datei kann keine
+    Antwort sein, eine zukuenftige ist nicht plausibel. Ein Bezug im unvollstaendig
+    gelesenen Text bleibt Kandidat (Befund F-PR2-01, ID03 06.12.2026).
+    """
     created = parse_time(order["createdTime"])
     hits, candidates = [], []
     for it in items:
@@ -124,10 +140,13 @@ def find_ack(order: dict, recipient: str, items: list[dict]) -> tuple[dict | Non
             continue
         if sender_of(it["title"]) != recipient:
             continue
+        if not created <= parse_time(it["createdTime"]) <= now:
+            continue
         text = it.get("text") or ""
-        if order["id"] in text or order["title"] in text:
+        complete = it.get("text_complete") is True
+        if complete and (refers_to(text, order["id"]) or refers_to(text, order["title"])):
             hits.append(it)
-        elif parse_time(it["createdTime"]) >= created:  # aeltere Datei kann keine Antwort sein
+        else:
             candidates.append(it)
     return _oldest(hits), _oldest(candidates)
 
@@ -138,7 +157,7 @@ def order_rows(items: list[dict], now: datetime, max_age_min: int) -> list[dict]
     for order in items:
         for recipient in recipients_of(order):
             created = parse_time(order["createdTime"])
-            ack, candidate = find_ack(order, recipient, items)
+            ack, candidate = find_ack(order, recipient, items, now)
             if ack:
                 status = "ACKED"
                 minutes = round((parse_time(ack["createdTime"]) - created).total_seconds() / 60, 1)
