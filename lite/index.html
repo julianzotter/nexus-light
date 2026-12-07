@@ -1,0 +1,9 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NEXUS Lite</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head><body>
+<header><span>NEXUS / LITE</span><strong>RELEASE-KANDIDAT · NUR LOKAL</strong></header>
+<main><div class="top"><div><p class="eye">CONTROL TOWER · MINIMAL EDITION</p><h1>Betriebsleitstand</h1><p>Verbindungsstatus, Datenintegrität und Empfang getrennt prüfen.</p></div><button id="refresh">Status neu lesen</button></div>
+<p id="info" role="status">Lese lokalen Status …</p>
+<div class="grid" id="cards"></div>
+<section><h2>Work Orders</h2><p>Projektion aus dem importierten Feed. Keine Statusänderung im Web.</p><div class="scroll"><table><thead><tr><th>Auftrag</th><th>Rollenlabel</th><th>Quellstatus</th></tr></thead><tbody id="orders"></tbody></table></div></section>
+<section><h2>Prüfbeleg</h2><dl id="proof"></dl><p>Lokale Quittungen sind kein Empfänger-ACK des Betriebs. Der SHA-256-Abgleich bestätigt Bytes, nicht Identität, Herkunftsautorität oder Freigabe.</p></section>
+</main><footer>Expliziter Dateiimport · Keine Live-Provider · Keine GitHub-Schreibrechte</footer>
+</body></html>

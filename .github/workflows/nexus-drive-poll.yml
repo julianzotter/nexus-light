@@ -13,6 +13,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   poll:
+    # Light has no operations secrets. Automatic runs need the repository variable NEXUS_OPERATIONS=enabled; manual runs stay possible.
+    if: github.event_name == 'workflow_dispatch' || vars.NEXUS_OPERATIONS == 'enabled'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

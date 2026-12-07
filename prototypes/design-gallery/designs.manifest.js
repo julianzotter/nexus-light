@@ -1,6 +1,6 @@
 window.NEXUS_DESIGNS = {
  "schema": "nexus-design-gallery/1",
- "commit": "1366e18f4cb6375d5459ef577b8a06d6a59d1f4d",
+ "commit": "7882985d7014ba8209ce8456a81d6e57ba71ae6e",
  "designs": [
   {
    "id": "HTML-2FFBC04F",
@@ -275,6 +275,20 @@ window.NEXUS_DESIGNS = {
    "tags": [
     "docs",
     "manuals"
+   ]
+  },
+  {
+   "id": "HTML-4F0B333A",
+   "title": "NEXUS Lite",
+   "kind": "html",
+   "path": "lite/index.html",
+   "preview": "../../lite/index.html",
+   "sha256": "b74572bb0e7dc85ca913d4efc1882d9d80a6adb74f85d10528e552656fa82476",
+   "bytes": 1251,
+   "status": "prototype_unreviewed",
+   "summary": "Ein eigenständiger Release-Kandidat für einen **lokalen, lesenden Leitstand**. Keine Änderung an UI‑01, UI‑02, WORK, GitHub oder bestehenden Steuerdateien. Kein veröffentlichter Dienst. Kein Fach- oder Betriebsrelease. Keine Projektpayloads oder Schlüssel im Repo; Datenordner und privater Journalbetrieb bleiben lokal. Voraussetzungen: Python ≥ 3.10 (Standardbibliothek); zusätzlich OpenSSL 3 mit Ed25519 **nur** für di",
+   "tags": [
+    "lite"
    ]
   },
   {

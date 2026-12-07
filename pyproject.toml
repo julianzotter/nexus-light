@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-light"
+version = "0.1.0.dev0"
+description = "NEXUS Light: lauffaehiger, getesteter Auszug des NEXUS AI Knowledge Engineering Systems"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["jsonschema", "PyYAML"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+# Das Repository wird aus dem Arbeitsverzeichnis betrieben. `pip install .` installiert
+# nur die Abhaengigkeiten; es wird kein Python-Paket aus dem Baum gebaut.
+py-modules = []

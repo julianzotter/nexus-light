@@ -1,0 +1,10 @@
+{
+  "schema": "nexus-lite/policy/1",
+  "release": "NO_RELEASE",
+  "http_scope": "LOOPBACK_READ_ONLY",
+  "source_freshness_seconds": 7200,
+  "github_write": "DISABLED",
+  "operational_ack": "PINNED_RECIPIENT_ED25519",
+  "default_ack": "NOT_OBSERVED",
+  "local_ack_is_external": false
+}

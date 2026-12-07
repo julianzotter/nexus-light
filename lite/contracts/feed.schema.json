@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title":"NEXUS Lite normalized feed",
+  "type":"object","additionalProperties":false,
+  "required":["schema","mode","as_of","ingested_at","source_sha256","commit","orders","source_contract"],
+  "properties":{
+    "schema":{"const":"nexus-lite/feed/1"},
+    "mode":{"enum":["SYNTHETIC","IMPORTED_PRIVATE"]},
+    "as_of":{"type":"string","format":"date-time"},
+    "ingested_at":{"type":"string","format":"date-time"},
+    "source_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "commit":{"oneOf":[{"type":"null"},{"type":"string","pattern":"^[a-f0-9]{40}$"}]},
+    "source_contract":{"enum":["fixture/1","control-data/4.2.0"]},
+    "orders":{"type":"array","maxItems":1000,"items":{
+      "type":"object","additionalProperties":false,"required":["id","role","upstream_status"],
+      "properties":{
+        "id":{"type":"string","pattern":"^[A-Za-z0-9._:-]{1,100}$"},
+        "role":{"oneOf":[{"type":"null"},{"type":"string","pattern":"^[A-Za-z0-9._:-]{1,100}$"}]},
+        "upstream_status":{"type":"string","minLength":1,"maxLength":70}
+      }
+    }}
+  }
+}
