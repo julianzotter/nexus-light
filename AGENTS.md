@@ -1,3 +1,5 @@
+Aktiver Release-Stand: [AGB v007.3](governance/current/_AGBS.md) (Claude = ID06) und [Baseline r3 vom 27.11.2026](governance/current/00_NEXUS_BASELINE_INSTRUCTIONS__CURRENT__2026-11-27_r3.md). Die September-Fassung ist historisch. Die öffentliche r3-Lesefassung kürzt interne Dateiverweise; maßgeblich sind die Drive-Rohbytes (SHA-256 edd53ac17fb61fc18f793972726d5853cf30193bf01350e6c16992d48380110b).
+
 > **ID01 OVERRIDE – 2026-11-24 – NEXUS-ROLES-v1.2 (CURRENT)**  
 > ID01 Julian Zotter: höchste Entscheidungs- und Freigabeinstanz.  
 > ID02 = **ChatGPT Business**, gleichberechtigter NEXUS AI Knowledge System Engineer und Administrator.  

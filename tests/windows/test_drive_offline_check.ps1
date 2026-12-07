@@ -14,7 +14,7 @@ $targets = @(
     "LLM-LOCAL-SSOT\WORK\Folder.md",
     "LLM-LOCAL-SSOT\WORK\_AGBS.md",
     "LLM-LOCAL-SSOT\00_NEXUS_MANIFEST__CURRENT__2026-09-28.md",
-    "LLM-LOCAL-SSOT\00_NEXUS_BASELINE_INSTRUCTIONS__CURRENT__2026-09-28.md",
+    "LLM-LOCAL-SSOT\00_NEXUS_BASELINE_INSTRUCTIONS__CURRENT__2026-11-27_r3.md",
     "MCP-ACCESS-TOOLS\nexus_ssot_mcp.py"
 )
 function Assert-Equal($actual, $expected, [string]$label) {

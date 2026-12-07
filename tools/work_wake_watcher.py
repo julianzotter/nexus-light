@@ -32,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import work_ack_status as was  # noqa: E402  (einzige Quelle fuer Auftrag/Quittung)
 
 SCHEMA = "nexus-wake-log/1"
+MAX_WAKE_ATTEMPTS = 3  # ein Versuch pro Lauf, danach manuelle Prüfung im Weckprotokoll
 OPEN = {"MISSING", "OVERDUE"}
 
 
@@ -69,8 +70,11 @@ def wake(row: dict, work: Path, log: Path, on_wake: str | None, now: datetime) -
     if on_wake:
         cmd = shlex.split(on_wake, posix=os.name != "nt") + [str(work / row["order_id"])]
         env = dict(os.environ, NEXUS_RECIPIENT=row["recipient"], NEXUS_ORDER=row["order_title"])
-        rc = subprocess.run(cmd, env=env, timeout=120, check=False).returncode
-        result = f"ON_WAKE_RC={rc}"
+        try:
+            rc = subprocess.run(cmd, env=env, timeout=120, check=False).returncode
+            result = f"ON_WAKE_RC={rc}"
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            result = f"ON_WAKE_ERROR={type(exc).__name__}"
     rec = {"schema": SCHEMA, "ts_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "event": "WAKE",
            "recipient": row["recipient"], "order_id": row["order_id"], "sender": row["sender"],
            "ack_status": row["status"], "age_min": row["minutes"], "result": result}
@@ -89,18 +93,29 @@ def run(a: argparse.Namespace, now: datetime) -> str:
         known = [f"{r['order_id']}|{r['recipient']}" for r in open_orders(work, now, a.max_age_min, recipients)]
         save_state(state_path, {"fingerprint": current, "woken": known, "last_run": now.isoformat()})
         return f"BASELINE files={len(current)} open_known={len(known)}"
-    if current == state["fingerprint"]:
+    failures = state.get("failed_attempts", {})
+    retry_due = any(count < MAX_WAKE_ATTEMPTS for count in failures.values())
+    if current == state["fingerprint"] and not retry_due:
         state["last_run"] = now.isoformat()
         save_state(state_path, state)
         return "IDLE"
     woken, events = set(state["woken"]), 0
+    still_failed = {}
     for row in open_orders(work, now, a.max_age_min, recipients):
         key = f"{row['order_id']}|{row['recipient']}"
-        if key not in woken:
-            wake(row, work, Path(a.wake_log), a.on_wake, now)
+        if key in woken:
+            continue
+        attempts = failures.get(key, 0)
+        if attempts >= MAX_WAKE_ATTEMPTS:
+            still_failed[key] = attempts
+            continue
+        result = wake(row, work, Path(a.wake_log), a.on_wake, now)
+        events += 1
+        if result in {"LOGGED", "ON_WAKE_RC=0"}:
             woken.add(key)
-            events += 1
-    save_state(state_path, {"fingerprint": current, "woken": sorted(woken), "last_run": now.isoformat()})
+        else:
+            still_failed[key] = attempts + 1
+    save_state(state_path, {"fingerprint": current, "woken": sorted(woken), "failed_attempts": still_failed, "last_run": now.isoformat()})
     return f"SCAN files={len(current)} wake_events={events}"
 
 

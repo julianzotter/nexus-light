@@ -14,7 +14,7 @@ class ContextBootstrapTests(unittest.TestCase):
             root=Path(td);work=root/'WORK';work.mkdir()
             for relative in ('WORK/_AGBS.md','WORK/Folder.md',
                 '00_NEXUS_MANIFEST__CURRENT__2026-09-28.md',
-                '00_NEXUS_BASELINE_INSTRUCTIONS__CURRENT__2026-09-28.md'):
+                '00_NEXUS_BASELINE_INSTRUCTIONS__CURRENT__2026-11-27_r3.md'):
                 (root/relative).write_text('POLICY:' + relative)
             with patch.object(ctx_router,'SSOT_DIR',root):
                 text=ctx_router.policy_context()

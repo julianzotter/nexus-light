@@ -19,7 +19,7 @@ class BridgeTest(unittest.TestCase):
         (root / 'SSOT' / 'outside.txt').write_text('no')
         for name in ('_AGBS.md', 'Folder.md'):
             (self.work / name).write_text('fixture policy')
-        for name in ('00_NEXUS_MANIFEST__CURRENT__2026-09-28.md', '00_NEXUS_BASELINE_INSTRUCTIONS__CURRENT__2026-09-28.md'):
+        for name in ('00_NEXUS_MANIFEST__CURRENT__2026-09-28.md', '00_NEXUS_BASELINE_INSTRUCTIONS__CURRENT__2026-11-27_r3.md'):
             (root / 'SSOT' / name).write_text('fixture policy')
         self.repo = root / 'repo'; self.repo.mkdir()
         g = lambda *a: subprocess.run(['git', '-C', str(self.repo), *a], check=True, capture_output=True)

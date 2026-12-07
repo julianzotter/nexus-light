@@ -16,8 +16,11 @@ ORDER_07 = "26_12_07_0001_ID06_WO_REGISTRY_TO-ID07_LEDGER-PENDING.md"
 ORDER_03 = "26_12_07_0001_ID06_WO_REVIEW_TO-ID03_LEDGER-PENDING.md"
 
 
-def put(d: Path, name: str, text: str = "Auftrag.") -> None:
-    (d / name).write_text(text, encoding="utf-8")
+def put(d: Path, name: str, text: str = "Auftrag.", when: str = T0) -> None:
+    path = d / name
+    path.write_text(text, encoding="utf-8")
+    timestamp = ww.was.parse_time(when).timestamp()
+    os.utime(path, (timestamp, timestamp))
 
 
 def call(tmp: Path, now: str, *extra: str) -> str:
@@ -88,3 +91,31 @@ def test_on_wake_command_gets_order_path(tmp_path: Path) -> None:
     assert call(tmp_path, T1, "--on-wake", cmd) == "SCAN files=2 wake_events=1"
     assert marker.read_text() == str(work / ORDER_07)
     assert log_lines(tmp_path)[0]["result"] == "ON_WAKE_RC=0"
+
+def test_future_ack_is_ignored(tmp_path: Path) -> None:
+    work = setup(tmp_path)
+    call(tmp_path, T0)
+    put(work, ORDER_07)
+    put(work, "26_12_07_0002_ID07_ACK_REGISTRY.md", ORDER_07, when=T2)
+    assert call(tmp_path, T1) == "SCAN files=3 wake_events=1"
+
+
+def test_failed_wake_retries_and_stops_after_success(tmp_path: Path) -> None:
+    work = setup(tmp_path)
+    call(tmp_path, T0)
+    put(work, ORDER_07)
+    for code in (1, 0):
+        cmd = f'"{sys.executable}" -c "import sys; sys.exit({code})"'
+        assert call(tmp_path, T1, "--on-wake", cmd).endswith("wake_events=1")
+    assert call(tmp_path, T2) == "IDLE"
+    assert [r["result"] for r in log_lines(tmp_path)] == ["ON_WAKE_RC=1", "ON_WAKE_RC=0"]
+
+
+def test_repeated_launch_failure_is_bounded(tmp_path: Path) -> None:
+    work = setup(tmp_path)
+    call(tmp_path, T0)
+    put(work, ORDER_07)
+    for _ in range(ww.MAX_WAKE_ATTEMPTS):
+        assert call(tmp_path, T1, "--on-wake", "nonexistent-nexus-test-command").endswith("wake_events=1")
+    assert call(tmp_path, T2) == "IDLE"
+    assert len(log_lines(tmp_path)) == ww.MAX_WAKE_ATTEMPTS
