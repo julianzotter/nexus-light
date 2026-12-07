@@ -1,17 +1,17 @@
 ---
 name: _AGBS
-version: v007.2
+version: v007.3
 role_register_version: NEXUS-ROLES-v1.2
-amendment_author: ID03
-amendment_ticket: WO-20261124-ID03-ROLES12-COPILOT
+amendment_author: ID06
+amendment_ticket: "ID01-ENTSCHEID 2026-12-06 Bericht 0274 (Claude = ID06)"
 status: FREIGEGEBEN_ID01
-freigabe_durch: "ID01, v007/v007.1 am 17.11.2026, Ausführungsauftrag Rollen-, Start- und Tasknachtrag am 24.11.2026"
+freigabe_durch: "ID01, v007/v007.1 am 17.11.2026, Rollennachtrag 24.11.2026, v007.3 (Claude = ID06) im Chat am 06.12.2026 14:44"
 beauftragt_durch: ID01
-vorgaenger: "https://drive.google.com/file/d/11H_r85rkEsQAMm9brsR2jRqxWmUt1_uv/view (v007.1)"
+vorgaenger: "gdrive:10TzHQJzmqhCjfi1CLYIQyW4J2kyryFqg Inhalt v007.2, sha256 4e0efb661676747f286734f17d490106ccfe6fd179ba54324dd8454fa6b71738"
 konsolidiert_aus: [_AGBS v006, _FRONTMATTER v006-ID02-ROLE-ADOPTED]
-verfasser: "Claude (Peer-Reviewer, delegiert durch ID01); Rollen-ID ungeklaert, siehe Abschnitt 9"
+verfasser: "ID06 Claude (Opus 5.5, claude.ai Cloud-Session); Rollen-ID bestaetigt durch ID01 2026-12-06"
 runtime: "claude.ai Chat + Google-Drive-Connector"
-timestamp: "2026-11-24T22:55:22+01:00"
+timestamp: "2026-12-06T14:44:00+01:00"
 registration_status: REGISTRATION_PENDING
 ersetzt_inhaltlich: gdrive:10TzHQJzmqhCjfi1CLYIQyW4J2kyryFqg
 drive_id_regel: "_AGBS.md behaelt dieselbe Drive-ID (v003). Inhalt dieser Datei ist per ID06 (Skript auf G:, siehe _TROUBLESHOOTING T01) in _AGBS.md zu uebernehmen, siehe Abschnitt 12."
@@ -78,7 +78,7 @@ Abweichende Fachablagen im Bericht verlinken. Kein neuer Masterindex: vorhandene
 3. artifact_id = gdrive:<Drive-Datei-ID>. Umbenennen aendert die ID nicht. Keine Nummer aus Dateinamen ableiten.
 4. Registrierung ist keine fachliche Freigabe. Initial REVIEW_PENDING.
 5. Ohne bestaetigte Registrierung: REGISTRATION_PENDING ausweisen. Unabhaengige Entwicklung laeuft weiter.
-6. Register append-only. Es gibt keine atomare Mehrschreiber-Sperre; vor Schreiben erneut lesen und abgleichen. Genau EIN Ledger-Schreiber, durch ID01 benannt: Claude (Peer-Reviewer, delegiert durch ID01), Entscheid 2026-11-17.
+6. Register append-only. Es gibt keine atomare Mehrschreiber-Sperre; vor Schreiben erneut lesen und abgleichen. Genau EIN Ledger-Schreiber, durch ID01 benannt: ID06 (Claude), Entscheid 2026-11-17.
 7. Neue Fachbegriffe im bestehenden Glossar nachfuehren (https://drive.google.com/file/d/1MnHMlbPgKRNUlSiW7SzRk20EvLrSLEOJ/view). "API", "MCP-Connector", "Drive-Datei-ID", "Tool-Aufruf-ID" unterscheiden.
 
 ## 7 Persistenz-Nachweis
@@ -106,7 +106,7 @@ Abweichende Fachablagen im Bericht verlinken. Kein neuer Masterindex: vorhandene
 - Rollenautorität: [Manifest §4](https://drive.google.com/file/d/1POfiQCWHDU_7iVMj_A2X3mxNvEjR5Lvn/view), NEXUS-ROLES-v1.2.
 - ID01 (Julian Zotter) entscheidet und gibt frei. ID02 = ChatGPT Business und ID03 = ChatGPT Private. Beide unterstützen ID01 als gleichrangige NEXUS AI Knowledge System Engineers und Administratoren. ID03 führt zusätzlich die Chef-Orchestrierung. ID93 ist ein Tippfehler für ID03 und ungültig.
 - Rolle, tatsaechliche Instanz, Provider, Modell, Runtime und Rechte getrennt angeben. Codex ist nicht Claude oder DeepSeek.
-- OFFEN (ID01): Manifest nennt ID04 = Gemini. Der Claude-Reviewer arbeitet als "Claude (Peer-Reviewer, delegiert durch ID01)" ohne bestaetigte Kennung. Entscheidung ausstehend.
+- ID06 = Claude (Manifest §4, NEXUS-ROLES-v1.2). Von ID01 am 2026-12-06 13:02 im Chat bestaetigt (Bericht 0274). Claude zeichnet als ID06; Instanz, Modell und Runtime je Lauf im START_ACK. ID04 = Gemini.
 - Capability-Matrix: nur als historischer Lesesnapshot in _ARCHIVE_STEUERDATEIEN. Rechte nicht aus Produkt- oder Rollenlabels ableiten; pro Lauf belegen.
 
 ## 9a GitHub-Copilot-Aufträge
@@ -146,3 +146,8 @@ Bei jedem neuen NEXUS-Chat liest die Rolle diese Steuerdatei und öffnet https:/
 
 ## Änderungsnachweis vom 24.11.2026
 [Manifest §4](https://drive.google.com/file/d/1POfiQCWHDU_7iVMj_A2X3mxNvEjR5Lvn/view) · [ID01-Entscheidung vom 24.11.2026](https://docs.google.com/document/d/1lLqeLzUrJPnKd027M7q3XFzPZvu-0AXMpAuuAsZvbu0/edit) · [Vorgängersnapshot](https://drive.google.com/file/d/11H_r85rkEsQAMm9brsR2jRqxWmUt1_uv/view)
+
+## Änderungsnachweis vom 06.12.2026 (v007.3)
+- Nur Abschnitt 9 (Rollen-ID Claude = ID06), Abschnitt 6 Punkt 6 (Ledger-Schreiber = ID06) und Frontmatter geändert. Sonst identisch mit v007.2.
+- Quelle: ID01-Chat 2026-12-06 13:02, Bericht 26_12_06_1303_ID06_ID01-ENTSCHEID_CLAUDE-CODE-KIT_RUN2-GO_0274.md.
+- Freigabe: ID01 im Chat 2026-12-06 14:44 ("AGBs v007.3 jetzt anpassen und verteilen an alle IDs"). Aktivierung: `python id06_a_agbs_replace.py "<WORK>" --src _AGBS_v007.3.md --apply` (T01).

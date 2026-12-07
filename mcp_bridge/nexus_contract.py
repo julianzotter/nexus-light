@@ -16,7 +16,7 @@ SOURCE_IDS = {
 def policy_paths(work: Path, overrides: dict[str, str] | None = None) -> dict[str, str]:
     paths = {'agbs': 'WORK/_AGBS.md', 'folder': 'WORK/Folder.md',
              'manifest': '00_NEXUS_MANIFEST__CURRENT__2026-09-28.md',
-             'baseline': '00_NEXUS_BASELINE_INSTRUCTIONS__CURRENT__2026-09-28.md'}
+             'baseline': '00_NEXUS_BASELINE_INSTRUCTIONS__CURRENT__2026-11-27_r3.md'}
     paths['agbs'] = str(work.relative_to(work.parent) / '_AGBS.md')
     paths['folder'] = str(work.relative_to(work.parent) / 'Folder.md')
     if overrides:
